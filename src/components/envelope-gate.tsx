@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useEffect, useRef, type RefObject } from "react";
 
 export function EnvelopeGate({
@@ -82,7 +81,10 @@ export function EnvelopeGate({
         <div id="hero-pocket" className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-2xl" />
         <button
           type="button"
-          onPointerDown={onPointerDown}
+          onPointerDown={() => {
+            onPointerDown();
+            onOpen();
+          }}
           onClick={onOpen}
           className={`absolute inset-0 z-10 rounded-2xl shadow-md ${lifting || isDissolving ? "pointer-events-none overflow-visible" : "cursor-pointer overflow-hidden"}`}
           aria-label="Tap Ribbon to Open Invitation"
@@ -92,6 +94,7 @@ export function EnvelopeGate({
             ref={videoRef}
             className={`absolute inset-0 h-full w-full object-cover ${printed ? "envelope-opening" : ""}`}
             src="/envelope-open.mp4"
+            poster="/envelope-first-frame.jpg"
             preload="auto"
             muted
             playsInline
@@ -100,15 +103,14 @@ export function EnvelopeGate({
               if (event.currentTarget.currentTime >= 3.2) onDissolve();
             }}
           />
+          <img
+            src="/envelope-first-frame.jpg"
+            alt=""
+            aria-hidden
+            className={`pointer-events-none absolute inset-0 z-30 h-full w-full object-cover ${playing ? "opacity-0" : "opacity-100"}`}
+            style={{ transition: playing ? "opacity 0.35s ease-out" : "none" }}
+          />
         </button>
-        <motion.p
-          initial={{ opacity: 1 }}
-          animate={{ opacity: playing ? 0 : 1 }}
-          transition={{ duration: playing ? 0.4 : 0, ease: "easeOut" }}
-          className="pointer-events-none absolute bottom-[23%] left-1/2 z-20 -translate-x-1/2 pl-[0.25em] font-serif text-lg tracking-[0.25em] text-[#8E4B5A] drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)] sm:text-xl"
-        >
-          KO & CHIT
-        </motion.p>
         <span className={`tap-prompt pointer-events-none absolute inset-x-0 top-full ${playing ? "is-hidden" : ""}`}>
           Tap Ribbon to Open Invitation
         </span>

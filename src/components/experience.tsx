@@ -25,6 +25,7 @@ export function Experience() {
   const dissolvingRef = useRef(false);
   const dissolveAtRef = useRef(0);
   const finishTimerRef = useRef(0);
+  const tappedRef = useRef(false);
 
   function music() {
     if (!audioRef.current) {
@@ -62,6 +63,7 @@ export function Experience() {
       liftingRef.current = false;
       dissolvingRef.current = false;
       dissolveAtRef.current = 0;
+      tappedRef.current = false;
       window.clearTimeout(finishTimerRef.current);
       finishTimerRef.current = 0;
       const video = videoRef.current;
@@ -152,13 +154,22 @@ export function Experience() {
 
   function openCover() {
     startMusic();
-    if (isOpen || playing || fadingRef.current) return;
+    if (isOpen || fadingRef.current) return;
     const video = videoRef.current;
     if (!video) return;
+    if (tappedRef.current && !video.paused) return;
+    tappedRef.current = true;
     video.muted = true;
-    if (video.currentTime > 0.05) video.currentTime = 0;
+    if (video.paused && video.currentTime > 0.05) video.currentTime = 0;
     setPlaying(true);
-    void video.play().catch(() => endEnvelope());
+    const pending = video.play();
+    if (pending) {
+      void pending.catch(() => {
+        if (!video.paused) return;
+        tappedRef.current = false;
+        setPlaying(false);
+      });
+    }
   }
 
   function toggleSound() {
