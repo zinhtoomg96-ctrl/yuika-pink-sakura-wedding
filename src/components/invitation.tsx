@@ -458,7 +458,7 @@ function LetterUnfold({
         ))}
       </div>
       <div className="relative z-10 flex h-full items-center justify-center p-10 sm:p-14">
-        <div className="mx-auto flex w-full min-w-0 max-w-[215px] flex-col items-center justify-center -mt-4 sm:-mt-6 sm:max-w-[295px]">
+        <div className="mx-auto flex w-[56cqw] min-w-0 max-w-[295px] flex-col items-center justify-center -mt-4 sm:-mt-6">
           <h2 className="sr-only">{title}</h2>
           <p className="sr-only whitespace-pre-line">{letter}</p>
           <motion.div
@@ -485,8 +485,8 @@ function LetterUnfold({
                 ) : (
                   <span
                     key={row.key}
-                    className={`block w-full min-w-0 text-[11px] !leading-[1.75] sm:text-[13px] ${
-                      row.size === "title" ? "mb-1.5 overflow-visible pt-2" : ""
+                    className={`block w-full min-w-0 !leading-[1.75] ${
+                      row.size === "title" ? "mb-1.5 overflow-visible pt-2 text-[3.8cqw]" : "text-[2.7cqw]"
                     }`}
                   >
                     {glyphs
@@ -675,7 +675,7 @@ export function Invitation({
   return (
     <article
       inert={!revealed}
-      className="relative z-10 mx-auto w-full max-w-[540px] bg-[#FAF4EC] shadow-xl"
+      className="@container relative z-10 mx-auto w-full max-w-[540px] bg-[#FAF4EC] shadow-xl"
     >
       {revealed ? (
         <div className="fixed top-0 left-1/2 z-30 flex w-full max-w-[540px] -translate-x-1/2 items-center justify-between gap-3 border-b border-[#B76E79]/40 bg-[#FBF0F4]/95 px-4 py-2.5 backdrop-blur-sm">
@@ -759,7 +759,7 @@ export function Invitation({
           <h2 className={`mx-auto mt-2 whitespace-nowrap text-center text-[clamp(1.05rem,4.4vw,1.45rem)] !leading-[1.8] ${heading} ${script}`}>{text.venueTitle}</h2>
           <p className={`mx-auto mt-1 max-w-[275px] text-center text-[11.5px] !leading-snug text-[#A85D68] [text-shadow:0_1px_10px_rgba(255,248,250,0.98),0_0_4px_rgba(255,248,250,0.9)] sm:max-w-[330px] sm:text-[13px] ${script}`}>{text.dateLine}</p>
           <motion.div
-            className="relative mx-auto mt-2 max-w-[275px] sm:max-w-[330px]"
+            className="relative mx-auto mt-2 w-[62cqw] max-w-[330px]"
             initial="hidden"
             whileInView="show"
             viewport={{ once: false, amount: 0.25 }}
@@ -790,11 +790,11 @@ export function Invitation({
                 const clock = /^(?:\d|[၀-၉])/.test(beat.time);
                 return (
                   <TimelineRow key={`${beat.time}-${beat.title}`} fromLeft={onLeft} reduce={reduce}>
-                    <p className={clock ? "font-serif text-[1.15rem] leading-none italic tracking-wide text-[#A85D68] sm:text-[1.35rem]" : `text-[11.5px] !leading-snug text-[#A85D68] sm:text-[13px] ${script}`}>
+                    <p className={clock ? "font-serif text-[2.7cqw] leading-none italic tracking-wide text-[#A85D68]" : `text-[2.7cqw] !leading-snug text-[#A85D68] ${script}`}>
                       {beat.time}
                     </p>
-                    <p className={`mt-1 text-[11.5px] !leading-snug sm:text-[13px] ${ink} ${script}`}>{beat.title}</p>
-                    <p className={`mt-0.5 text-[11.5px] !leading-snug text-[#8A5A66] sm:text-[13px] ${script}`}>({beat.detail})</p>
+                    <p className={`mt-1 text-[2.7cqw] !leading-snug ${ink} ${script}`}>{beat.title}</p>
+                    <p className={`mt-0.5 text-[2.7cqw] !leading-snug text-[#8A5A66] ${script}`}>({beat.detail})</p>
                   </TimelineRow>
                 );
               })}
