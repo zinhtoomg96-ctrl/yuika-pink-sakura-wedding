@@ -111,6 +111,12 @@ export function EnvelopeGate({
             style={{ transition: playing ? "opacity 0.35s ease-out" : "none" }}
           />
         </button>
+        <p
+          className="pointer-events-none absolute bottom-[25%] left-1/2 z-40 -translate-x-1/2 pl-[0.22em] font-serif text-lg tracking-[0.22em] text-[#8E4B5A] drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)] sm:text-xl"
+          style={{ opacity: playing ? 0 : 1, transition: playing ? "opacity 0.4s ease-out" : "none" }}
+        >
+          KO <span className="text-[#B76E79]">♥</span> CHIT
+        </p>
         <span className={`tap-prompt pointer-events-none absolute inset-x-0 top-full ${playing ? "is-hidden" : ""}`}>
           Tap Ribbon to Open Invitation
         </span>

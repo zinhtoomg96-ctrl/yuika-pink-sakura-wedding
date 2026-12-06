@@ -564,7 +564,7 @@ function SakuraCrest({ compact = false }: { compact?: boolean }) {
           compact ? "text-lg" : "text-xl sm:text-2xl"
         }`}
       >
-        KO & CHIT
+        KO <span className="text-[#B76E79]">♥</span> CHIT
       </h1>
     </div>
   );
