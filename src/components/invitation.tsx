@@ -458,7 +458,7 @@ function LetterUnfold({
         ))}
       </div>
       <div className="relative z-10 flex h-full items-center justify-center p-10 sm:p-14">
-        <div className="mx-auto flex max-w-[265px] flex-col items-center justify-center -mt-4 sm:-mt-6 sm:max-w-[330px]">
+        <div className="mx-auto flex w-full min-w-0 max-w-[215px] flex-col items-center justify-center -mt-4 sm:-mt-6 sm:max-w-[295px]">
           <h2 className="sr-only">{title}</h2>
           <p className="sr-only whitespace-pre-line">{letter}</p>
           <motion.div
@@ -485,10 +485,8 @@ function LetterUnfold({
                 ) : (
                   <span
                     key={row.key}
-                    className={`block w-full whitespace-nowrap ${
-                      row.size === "title"
-                        ? "mb-1.5 overflow-visible pt-2 text-[clamp(1.05rem,4.4vw,1.45rem)] !leading-[1.8]"
-                        : "text-[clamp(0.75rem,3.1vw,0.94rem)] !leading-[1.85]"
+                    className={`block w-full min-w-0 text-[11px] !leading-[1.75] sm:text-[13px] ${
+                      row.size === "title" ? "mb-1.5 overflow-visible pt-2" : ""
                     }`}
                   >
                     {glyphs
@@ -645,6 +643,18 @@ export function Invitation({
   const [withChild, setWithChild] = useState(false);
   const [sent, setSent] = useState(false);
   const guestTotal = 1 + accompanyingCount(company);
+  const rise = {
+    hidden: reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: reduce ? 0 : 0.65, ease: "easeOut" as const },
+    },
+  };
+  const stagger = {
+    hidden: {},
+    show: { transition: { staggerChildren: reduce ? 0 : 0.12 } },
+  };
   const soundLabel =
     language === "my" ? (muted ? "အသံဖွင့်" : "အသံပိတ်") : language === "ja" ? (muted ? "音を出す" : "音を消す") : muted ? "Unmute" : "Mute";
   const labelClass = `field-label mb-1 block !text-[11px] !leading-normal font-medium text-[#4A2230] [text-shadow:0_1px_10px_rgba(255,250,252,0.98),0_0_4px_rgba(255,250,252,0.95)] ${script}`;
@@ -746,10 +756,10 @@ export function Invitation({
             living
             className="h-[245px] w-[195px] sm:h-[275px] sm:w-[220px]"
           />
-          <h2 className={`mx-auto mt-3 whitespace-nowrap text-center text-[clamp(1.05rem,4.4vw,1.45rem)] !leading-[1.8] ${heading} ${script}`}>{text.venueTitle}</h2>
-          <p className={`mx-auto mt-1 max-w-[340px] text-center text-sm leading-relaxed text-[#A85D68] [text-shadow:0_1px_10px_rgba(255,248,250,0.98),0_0_4px_rgba(255,248,250,0.9)] ${script}`}>{text.dateLine}</p>
+          <h2 className={`mx-auto mt-2 whitespace-nowrap text-center text-[clamp(1.05rem,4.4vw,1.45rem)] !leading-[1.8] ${heading} ${script}`}>{text.venueTitle}</h2>
+          <p className={`mx-auto mt-1 max-w-[275px] text-center text-[11.5px] !leading-snug text-[#A85D68] [text-shadow:0_1px_10px_rgba(255,248,250,0.98),0_0_4px_rgba(255,248,250,0.9)] sm:max-w-[330px] sm:text-[13px] ${script}`}>{text.dateLine}</p>
           <motion.div
-            className="relative mx-auto mt-4 max-w-[340px]"
+            className="relative mx-auto mt-2 max-w-[275px] sm:max-w-[330px]"
             initial="hidden"
             whileInView="show"
             viewport={{ once: false, amount: 0.25 }}
@@ -780,11 +790,11 @@ export function Invitation({
                 const clock = /^(?:\d|[၀-၉])/.test(beat.time);
                 return (
                   <TimelineRow key={`${beat.time}-${beat.title}`} fromLeft={onLeft} reduce={reduce}>
-                    <p className={clock ? "font-serif text-[1.35rem] leading-none italic tracking-wide text-[#A85D68]" : `text-sm text-[#A85D68] ${script}`}>
+                    <p className={clock ? "font-serif text-[1.15rem] leading-none italic tracking-wide text-[#A85D68] sm:text-[1.35rem]" : `text-[11.5px] !leading-snug text-[#A85D68] sm:text-[13px] ${script}`}>
                       {beat.time}
                     </p>
-                    <p className={`mt-1 text-[15px] leading-relaxed ${ink} ${script}`}>{beat.title}</p>
-                    <p className={`mt-0.5 text-xs leading-relaxed text-[#8A5A66] ${script}`}>({beat.detail})</p>
+                    <p className={`mt-1 text-[11.5px] !leading-snug sm:text-[13px] ${ink} ${script}`}>{beat.title}</p>
+                    <p className={`mt-0.5 text-[11.5px] !leading-snug text-[#8A5A66] sm:text-[13px] ${script}`}>({beat.detail})</p>
                   </TimelineRow>
                 );
               })}
@@ -882,27 +892,33 @@ export function Invitation({
       >
         <Reveal>
           <div className="mx-auto max-w-[340px] py-12 sm:max-w-[380px] sm:py-14">
-            <div className={`text-center ${ink}`}>
-              <p className={`mx-auto mb-4 inline-flex rounded-full bg-gradient-to-r from-[#B76E79] to-[#A85D68] px-4 py-1.5 text-xs leading-relaxed text-white ${script}`}>
+            <motion.div
+              className={`text-center ${ink}`}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, amount: 0.15 }}
+              variants={stagger}
+            >
+              <motion.p variants={rise} className={`mx-auto mb-4 inline-flex rounded-full bg-gradient-to-r from-[#B76E79] to-[#A85D68] px-4 py-1.5 text-xs leading-relaxed text-white ${script}`}>
                 {text.rsvpDeadline}
-              </p>
-              <h2 className={`whitespace-nowrap text-center font-serif text-[clamp(1.05rem,4.4vw,1.45rem)] !leading-[1.8] font-medium text-[#4A2230] [text-shadow:0_1px_10px_rgba(255,250,252,0.98),0_0_4px_rgba(255,250,252,0.95)] ${language === "en" ? "" : script}`}>{text.rsvpTitle}</h2>
+              </motion.p>
+              <motion.h2 variants={rise} className={`whitespace-nowrap text-center font-serif text-[clamp(1.05rem,4.4vw,1.45rem)] !leading-[1.8] font-medium text-[#4A2230] [text-shadow:0_1px_10px_rgba(255,250,252,0.98),0_0_4px_rgba(255,250,252,0.95)] ${language === "en" ? "" : script}`}>{text.rsvpTitle}</motion.h2>
               {sent ? (
-                <div className="mt-6 text-center">
+                <motion.div variants={rise} className="mt-6 text-center">
                   <p className={`text-xl ${script}`}>{text.thanks}</p>
                   <p className={`mt-3 text-[15px] leading-loose ${script}`}>{text.thanksLead}</p>
-                </div>
+                </motion.div>
               ) : (
-                <form className="mt-6 space-y-4 text-left" onSubmit={onReply}>
-                  <label className="block">
+                <motion.form variants={stagger} className="mt-6 space-y-4 text-left" onSubmit={onReply}>
+                  <motion.label variants={rise} className="block">
                     <span className={labelClass}>{text.fullName}</span>
                     <input className={stationery} name="name" required autoComplete="name" />
-                  </label>
-                  <label className="block">
+                  </motion.label>
+                  <motion.label variants={rise} className="block">
                     <span className={labelClass}>{text.phone}</span>
                     <input className={stationery} name="phone" required placeholder={text.phoneHint} autoComplete="tel" />
-                  </label>
-                  <label className="block">
+                  </motion.label>
+                  <motion.label variants={rise} className="block">
                     <span className={labelClass}>{text.email}</span>
                     <input
                       className={stationery}
@@ -912,8 +928,8 @@ export function Invitation({
                       placeholder={text.emailHint}
                       autoComplete="email"
                     />
-                  </label>
-                  <fieldset className="grid grid-cols-2 gap-2">
+                  </motion.label>
+                  <motion.fieldset variants={rise} className="grid grid-cols-2 gap-2">
                     <legend className="sr-only">Side</legend>
                     <label className={pill}>
                       <input className="h-3 w-3 shrink-0 accent-[#B76E79]" type="radio" name="side" value="groom" required />
@@ -923,8 +939,8 @@ export function Invitation({
                       <input className="h-3 w-3 shrink-0 accent-[#B76E79]" type="radio" name="side" value="bride" />
                       {text.bride}
                     </label>
-                  </fieldset>
-                  <fieldset className="grid grid-cols-2 gap-2">
+                  </motion.fieldset>
+                  <motion.fieldset variants={rise} className="grid grid-cols-2 gap-2">
                     <legend className="sr-only">Attendance</legend>
                     <label className={pill}>
                       <input className="h-3 w-3 shrink-0 accent-[#B76E79]" type="radio" name="attendance" value="accept" required />
@@ -934,8 +950,8 @@ export function Invitation({
                       <input className="h-3 w-3 shrink-0 accent-[#B76E79]" type="radio" name="attendance" value="decline" />
                       {text.decline}
                     </label>
-                  </fieldset>
-                  <label className="block">
+                  </motion.fieldset>
+                  <motion.label variants={rise} className="block">
                     <span className={labelClass}>{text.accompanying}</span>
                     <textarea
                       className={`${stationery} resize-y`}
@@ -945,8 +961,8 @@ export function Invitation({
                       value={company}
                       onChange={(event) => setCompany(event.target.value)}
                     />
-                  </label>
-                  <div>
+                  </motion.label>
+                  <motion.div variants={rise}>
                     <span className={labelClass}>{text.childrenAsk}</span>
                     <fieldset className="grid grid-cols-2 gap-2">
                       <legend className="sr-only">{text.childrenAsk}</legend>
@@ -991,22 +1007,23 @@ export function Invitation({
                         </label>
                       </div>
                     </div>
-                  </div>
-                  <label className="block">
+                  </motion.div>
+                  <motion.label variants={rise} className="block">
                     <span className={labelClass}>{text.guestCount}</span>
                     <input className={`${stationery} tabular-nums`} name="guests" readOnly value={guestTotal} aria-live="polite" />
-                  </label>
-                  <label className="block">
+                  </motion.label>
+                  <motion.label variants={rise} className="block">
                     <span className={labelClass}>{text.diet}</span>
                     <input className={stationery} name="diet" placeholder={text.dietHint} />
-                  </label>
-                  <button
+                  </motion.label>
+                  <motion.button
+                    variants={rise}
                     type="submit"
                     className={`w-full rounded-full bg-gradient-to-r from-[#B76E79] via-[#C87D89] to-[#A85D68] !py-2.5 !text-[14px] !leading-normal tracking-wider text-white shadow-md ${script}`}
                   >
                     {text.send}
-                  </button>
-                </form>
+                  </motion.button>
+                </motion.form>
               )}
               <p className={`mt-3 mb-2 text-center text-[11.5px] !leading-relaxed whitespace-pre-line text-[#5A2D3C] ${script}`}>
                 {text.arrival}
@@ -1014,7 +1031,7 @@ export function Invitation({
               <p className="mt-6 text-center font-serif text-xs tracking-[0.12em] text-[#4A2230]">
                 Designed by Yuika-jp-digital invitation
               </p>
-            </div>
+            </motion.div>
           </div>
         </Reveal>
       </section>

@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { copy, type Language } from "@/lib/copy";
 import { COUPLE_PHOTOS } from "@/lib/photos";
@@ -19,6 +19,7 @@ export function PhotoGallery({ language }: { language: Language }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [lightbox, setLightbox] = useState(false);
+  const [entered, setEntered] = useState(false);
   const photo = COUPLE_PHOTOS[index];
 
   function step(direction: number) {
@@ -26,10 +27,14 @@ export function PhotoGallery({ language }: { language: Language }) {
   }
 
   useEffect(() => {
-    if (reduce || lightbox || paused) return;
+    if (reduce) setEntered(true);
+  }, [reduce]);
+
+  useEffect(() => {
+    if (!entered || reduce || lightbox || paused) return;
     const id = window.setInterval(() => step(1), 4200);
     return () => window.clearInterval(id);
-  }, [reduce, lightbox, paused, index]);
+  }, [entered, reduce, lightbox, paused, index]);
 
   useEffect(() => {
     if (!lightbox) return;
@@ -57,9 +62,21 @@ export function PhotoGallery({ language }: { language: Language }) {
       style={{ backgroundImage: "url(/gal.JPG)" }}
     >
       <div className="mx-auto max-w-[330px] sm:max-w-[360px]">
-      <h2 className={`whitespace-nowrap text-center text-[clamp(1.05rem,4.4vw,1.45rem)] !leading-[1.8] text-[#A85D68] [text-shadow:0_1px_10px_rgba(255,248,250,0.98)] ${script}`}>{text.galleryTitle}</h2>
-      <div
+      <motion.h2
+        className={`whitespace-nowrap text-center text-[clamp(1.05rem,4.4vw,1.45rem)] !leading-[1.8] text-[#A85D68] [text-shadow:0_1px_10px_rgba(255,248,250,0.98)] ${script}`}
+        initial={reduce ? { opacity: 1 } : { opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: reduce ? 0 : 0.6, ease: "easeOut" }}
+      >
+        {text.galleryTitle}
+      </motion.h2>
+      <motion.div
         className="relative mx-auto mt-8 aspect-[4/5] w-full overflow-hidden rounded-[1.6rem] border-2 border-[#B76E79] bg-[#F6E4EB] shadow-[0_14px_40px_rgba(183,110,121,0.16)]"
+        initial={reduce ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.94, y: 18 }}
+        whileInView={{ opacity: 1, scale: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: reduce ? 0 : 0.9, delay: reduce ? 0 : 0.6, ease: [0.22, 1, 0.36, 1] }}
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
@@ -86,23 +103,44 @@ export function PhotoGallery({ language }: { language: Language }) {
         <button type="button" className={`${arrow} right-3`} aria-label={text.galleryNext} onClick={() => step(1)}>
           <ChevronRight className="h-5 w-5" />
         </button>
-      </div>
-      <div className="mt-4 flex justify-center gap-2">
+      </motion.div>
+      <motion.div
+        className="mt-4 flex justify-center gap-2"
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.15 }}
+        variants={{
+          hidden: {},
+          show: {
+            transition: {
+              staggerChildren: reduce ? 0 : 0.1,
+              delayChildren: reduce ? 0 : 1.5,
+            },
+          },
+        }}
+      >
         {COUPLE_PHOTOS.map((src, thumb) => (
-          <button
+          <motion.button
             key={src}
             type="button"
+            variants={{
+              hidden: reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 },
+              show: { opacity: 1, y: 0, transition: { duration: reduce ? 0 : 0.45, ease: "easeOut" } },
+            }}
             className={`relative h-16 w-12 overflow-hidden rounded-lg border-2 ${
               thumb === index ? "border-[#B76E79]" : "border-[#E7C2CC]"
             }`}
             aria-label={`${text.galleryOpen} ${thumb + 1}`}
             aria-pressed={thumb === index}
             onClick={() => setIndex(thumb)}
+            onAnimationComplete={() => {
+              if (thumb === COUPLE_PHOTOS.length - 1) setEntered(true);
+            }}
           >
             <img src={src} alt="" className="h-full w-full object-cover object-top" />
-          </button>
+          </motion.button>
         ))}
-      </div>
+      </motion.div>
       </div>
       {lightbox ? (
         <div
