@@ -1,13 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --background: #faf0f3;
-  --foreground: #4a2230;
-  --rose: #a85a68;
-  --rose-gold: #b76e79;
-  --ink: #4a2230;
-  --paper-top: #f9eef2;
-  --paper-bottom: #f4e1e8;
+  --background: #fbf3f4;
+  --foreground: #5a3140;
+  --blush: #f9ecee;
+  --rose: #8c5a4a;
+  --gold: #c4a36a;
 }
 
 @theme inline {
@@ -15,278 +13,201 @@
   --color-foreground: var(--foreground);
   --font-serif: var(--font-garamond-family), "Iowan Old Style", "Times New Roman", serif;
   --font-script: var(--font-script-family), "Snell Roundhand", cursive;
+  --font-playfair: var(--font-playfair-family), "Playfair Display", Georgia, serif;
   --font-mincho: var(--font-mincho-family), "Hiragino Mincho ProN", serif;
   --font-padauk: var(--font-noto-myanmar-family), var(--font-padauk-family), "Noto Sans Myanmar", "Padauk", sans-serif;
 }
 
+html,
 body {
-  background: var(--background);
+  background: #fbf3f4;
   color: var(--foreground);
   font-family: var(--font-serif);
 }
 
+.font-script {
+  font-family: var(--font-script-family), "Apple Chancery", cursive;
+}
+
+.font-playfair {
+  font-family: var(--font-playfair-family), "Playfair Display", Georgia, serif;
+}
+
 .font-padauk {
-  line-height: 2.35;
+  font-family: var(--font-padauk-family), var(--font-noto-myanmar-family), "Noto Sans Myanmar", "Padauk", sans-serif;
+  line-height: 1.85;
 }
 
 .font-mincho {
-  line-height: 1.9;
+  font-family: var(--font-mincho-family), "Hiragino Mincho ProN", serif;
+  line-height: 1.7;
 }
 
-.floral-copy.font-padauk {
-  line-height: 1.8;
+.opening-name {
+  font-family: var(--font-playfair-family), "Playfair Display", Georgia, serif;
+  font-style: italic;
+  color: #fff8ee;
+  text-shadow:
+    0 1px 8px rgba(92, 48, 28, 0.45),
+    0 0 14px rgba(255, 214, 160, 0.7);
 }
 
-.floral-copy.font-mincho {
-  line-height: 1.42;
-}
-
-.ink-seep {
-  --ink: 0;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 calc((var(--ink) - 28) * 1%),
-    transparent calc(var(--ink) * 1%)
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 calc((var(--ink) - 28) * 1%),
-    transparent calc(var(--ink) * 1%)
-  );
-}
-
-.ink-line {
-  --line: 0;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    #000 0%,
-    #000 calc((var(--line) - 22) * 1%),
-    transparent calc(var(--line) * 1%)
-  );
-  mask-image: linear-gradient(
-    to right,
-    #000 0%,
-    #000 calc((var(--line) - 22) * 1%),
-    transparent calc(var(--line) * 1%)
-  );
-}
-
-@media (min-width: 40rem) {
-  .floral-copy.font-padauk {
-    line-height: 2.05;
-  }
-
-  .floral-copy.font-mincho {
-    line-height: 1.65;
-  }
-}
-
-body::before {
-  content: "";
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  opacity: 0.45;
-  background-image:
-    radial-gradient(ellipse at 20% 10%, rgba(255, 255, 255, 0.55), transparent 42%),
-    radial-gradient(ellipse at 80% 90%, rgba(232, 186, 196, 0.35), transparent 46%),
-    repeating-linear-gradient(0deg, rgba(168, 90, 104, 0.025) 0 1px, transparent 1px 4px);
-}
-
-.cotton-card {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.45), transparent 28%),
-    linear-gradient(180deg, var(--paper-top), var(--paper-bottom));
-  box-shadow:
-    0 0 0 1px rgba(183, 110, 121, 0.45),
-    inset 0 0 0 5px rgba(249, 238, 242, 0.65),
-    inset 0 0 0 6px rgba(183, 110, 121, 0.28);
-}
-
-.tap-prompt {
-  margin-top: 1.05rem;
-  text-align: center;
-  color: #a85a68;
-  font-family: var(--font-garamond-family), "Times New Roman", serif;
-  font-size: 0.78rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  animation: prompt-pulse 2.2s ease-in-out infinite;
-}
-
-.tap-prompt.is-hidden {
-  animation: none;
-  opacity: 0;
-  transition: opacity 0.35s ease;
-}
-
-.petal {
-  position: fixed;
-  z-index: 20;
-  width: 12px;
-  height: 16px;
-  background: radial-gradient(circle at 30% 30%, #fff 0%, #f6c9d4 42%, #e7a3b4 100%);
-  border-radius: 80% 0 80% 0;
-  opacity: 0.4;
-  pointer-events: none;
-  animation: petal-fall linear infinite;
-}
-
-.mist-petal {
-  position: absolute;
-  border-radius: 80% 0 80% 0;
-  background: radial-gradient(circle at 30% 30%, #fff 0%, #f7d5df 48%, #e7b4c4 100%);
-  opacity: 0.42;
-  animation: mist-fall linear infinite;
-}
-
-.field {
+.sakura-field {
   width: 100%;
-  border: 0;
-  border-bottom: 1px solid rgba(74, 34, 48, 0.45);
-  background: transparent;
-  color: #4a2230;
+  border: 1px solid rgba(140, 90, 74, 0.32);
+  border-radius: 0.75rem;
+  background: rgba(255, 250, 248, 0.92);
+  padding: 0.7rem 0.85rem;
+  color: #5a3140;
   outline: none;
 }
 
-.field::placeholder {
-  color: rgb(168 90 104 / 0.45);
-  font-size: 0.75rem;
+.sakura-field:focus {
+  border-color: #c4a36a;
+  box-shadow: 0 0 0 3px rgba(196, 163, 106, 0.22);
 }
 
-.choice {
+.sakura-choice {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  border: 1px solid rgba(183, 110, 121, 0.55);
-  background: #f6e4eb;
-  color: #4a2230;
-  font-size: 12px;
-  line-height: 1.45;
+  gap: 0.4rem;
+  border: 1px solid rgba(140, 90, 74, 0.26);
+  border-radius: 0.75rem;
+  background: rgba(255, 250, 248, 0.92);
+  padding: 0.5rem 0.6rem;
+  color: #5a3140;
+  cursor: pointer;
 }
 
-.choice input[type="radio"] {
-  width: 0.75rem;
-  height: 0.75rem;
-  margin: 0;
-  flex: none;
-  accent-color: #b76e79;
+.sakura-choice:has(input:checked) {
+  border-color: #c4a36a;
+  background: rgba(255, 244, 236, 0.96);
 }
 
-.rose-button {
-  border: 1px solid #b76e79;
-  background: #b76e79;
-  color: #fff;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.rose-button.is-my,
-.rose-button.is-ja {
+.gold-button {
+  border-radius: 999px;
+  border: 1px solid rgba(196, 163, 106, 0.9);
+  background: linear-gradient(180deg, #e4c98a, #c4a15a 48%, #a7843f);
+  padding: 0.78rem 1.2rem;
+  color: #5c3140;
   letter-spacing: 0.04em;
-  text-transform: none;
+  font-weight: 600;
+  box-shadow: 0 10px 22px rgba(196, 163, 106, 0.28);
 }
 
-.gallery-fade {
-  transition: opacity 0.8s ease-in-out;
+.lang-pill {
+  display: inline-flex;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(140, 90, 74, 0.28);
+  background: rgba(255, 248, 246, 0.9);
 }
 
-.countdown-breathe {
-  animation: breathe 3.6s ease-in-out infinite;
+.lang-pill button {
+  border-radius: 999px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.75rem;
+  color: #5a3140;
 }
 
-@keyframes prompt-pulse {
-  0%,
-  100% {
-    opacity: 0.55;
-    transform: translateY(0);
-  }
-  50% {
-    opacity: 1;
-    transform: translateY(-2px);
-  }
+.lang-pill button[aria-pressed="true"] {
+  background: rgba(196, 163, 106, 0.28);
+  font-weight: 600;
 }
 
-@keyframes petal-fall {
-  0% {
-    transform: translate3d(0, -12vh, 0) rotate(0deg);
-  }
-  100% {
-    transform: translate3d(24px, 110vh, 0) rotate(220deg);
-  }
+.mute-button {
+  display: grid;
+  height: 2.5rem;
+  width: 2.5rem;
+  flex: none;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid rgba(196, 163, 106, 0.9);
+  background: rgba(255, 248, 244, 0.94);
+  color: #8c5a4a;
+  box-shadow: 0 10px 24px rgba(140, 90, 74, 0.14);
 }
 
-@keyframes mist-fall {
-  0% {
-    transform: translate3d(0, -16px, 0) rotate(0deg);
-    opacity: 0;
-  }
-  14% {
-    opacity: 0.5;
-  }
-  100% {
-    transform: translate3d(16px, 24vh, 0) rotate(180deg);
-    opacity: 0;
-  }
+.envelope-video::-webkit-media-controls,
+.envelope-video::-webkit-media-controls-start-playback-button,
+.envelope-video::-webkit-media-controls-panel {
+  display: none !important;
+  opacity: 0;
 }
 
-@keyframes breathe {
-  0%,
-  100% {
-    opacity: 0.82;
-  }
-  50% {
-    opacity: 1;
-  }
+.countdown-figure {
+  margin: 0;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  color: #8c5a4a;
 }
 
-@property --open {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
+.section-feather {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: 0;
+  z-index: 20;
+  height: 4.5rem;
 }
 
-/* White keeps the envelope flap; transparent lets the printed card show through.
-   The card is in the pocket from 1.1s. --open stays 0 while the bow is tied,
-   then runs to 1 as the flap lifts (2.4s–2.95s). */
-.envelope-opening {
-  --feather: calc(var(--open) * 8%);
-  --flap: calc(34% - (var(--open) * 12%));
-  --slot: calc(34% + (var(--open) * 22%));
-  -webkit-mask-image: linear-gradient(
+.section-feather-top {
+  top: 0;
+  background: linear-gradient(
     to bottom,
-    #fff 0%,
-    #fff var(--flap),
-    transparent calc(var(--flap) + var(--feather)),
-    transparent var(--slot),
-    #fff calc(var(--slot) + 4%),
-    #fff 100%
+    #fbf3f4 0%,
+    rgba(251, 243, 244, 0.72) 42%,
+    rgba(251, 243, 244, 0) 100%
   );
-  mask-image: linear-gradient(
-    to bottom,
-    #fff 0%,
-    #fff var(--flap),
-    transparent calc(var(--flap) + var(--feather)),
-    transparent var(--slot),
-    #fff calc(var(--slot) + 4%),
-    #fff 100%
+}
+
+.section-feather-bottom {
+  bottom: 0;
+  background: linear-gradient(
+    to top,
+    #fbf3f4 0%,
+    rgba(251, 243, 244, 0.72) 42%,
+    rgba(251, 243, 244, 0) 100%
   );
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
+}
+
+.gold-sparkle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: radial-gradient(circle, #fff8ee 0%, #f0d48a 46%, rgba(196, 163, 106, 0) 72%);
+  box-shadow: 0 0 8px rgba(240, 212, 138, 0.9);
+  animation: sparkle-float 700ms ease-out forwards;
+}
+
+@keyframes sparkle-float {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 12px)), calc(-50% - 28px)) scale(1.15);
+  }
+}
+
+.rsvp-flourish {
+  pointer-events: none;
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  border-color: rgba(196, 163, 106, 0.7);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tap-prompt,
-  .petal,
-  .mist-petal,
-  .countdown-breathe,
-  .gallery-fade {
+  .gold-sparkle {
     animation: none;
-    transition: none;
   }
 }

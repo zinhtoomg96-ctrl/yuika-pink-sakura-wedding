@@ -1,219 +1,144 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { EnvelopeGate } from "@/components/envelope-gate";
-import { Invitation } from "@/components/invitation";
-import { Petals } from "@/components/petals";
-import type { Language } from "@/lib/copy";
+import { Volume2, VolumeX } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { InvitationScroll } from "@/components/invitation-scroll";
+import { LanguageSwitch } from "@/components/language-switch";
+import { weddingConfig } from "@/config/weddingConfig";
+import { copy, type Language } from "@/lib/copy";
+
+type Phase = "locked" | "revealing" | "open";
+const MUSIC_TARGET_VOLUME = weddingConfig.opening.musicVolume;
 
 export function Experience() {
+  const [phase, setPhase] = useState<Phase>("locked");
   const [language, setLanguage] = useState<Language>("my");
-  const [isOpen, setIsOpen] = useState(false);
-  const [settled, setSettled] = useState(false);
-  const [showEnvelope, setShowEnvelope] = useState(true);
-  const [playing, setPlaying] = useState(false);
-  const [printed, setPrinted] = useState(false);
-  const [lifting, setLifting] = useState(false);
-  const [isDissolving, setIsDissolving] = useState(false);
   const [muted, setMuted] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const timerRef = useRef<number | null>(null);
+  const phaseRef = useRef<Phase>("locked");
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const mutedRef = useRef(false);
-  const fadingRef = useRef(false);
-  const printedRef = useRef(false);
-  const liftingRef = useRef(false);
-  const dissolvingRef = useRef(false);
-  const dissolveAtRef = useRef(0);
-  const finishTimerRef = useRef(0);
-  const tappedRef = useRef(false);
+  const text = copy[language];
 
-  function music() {
-    if (!audioRef.current) {
-      const audio = document.createElement("audio");
-      audio.loop = true;
-      audio.preload = "auto";
-      for (const [src, type] of [
-        ["/music.mp3", "audio/mpeg"],
-        ["/music.aac", "audio/aac"],
-      ] as const) {
-        const source = document.createElement("source");
-        source.src = src;
-        source.type = type;
-        audio.appendChild(source);
-      }
-      audioRef.current = audio;
-    }
-    return audioRef.current;
-  }
-
-  function startMusic() {
-    const audio = music();
-    audio.loop = true;
-    audio.muted = mutedRef.current;
-    const pending = audio.play();
-    if (pending) void pending.catch(() => {});
-  }
+  useEffect(() => {
+    phaseRef.current = phase;
+  }, [phase]);
 
   useEffect(() => {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-
-    const reset = () => {
-      fadingRef.current = false;
-      printedRef.current = false;
-      liftingRef.current = false;
-      dissolvingRef.current = false;
-      dissolveAtRef.current = 0;
-      tappedRef.current = false;
-      window.clearTimeout(finishTimerRef.current);
-      finishTimerRef.current = 0;
-      const video = videoRef.current;
-      if (video) {
-        video.pause();
-        video.playbackRate = 1;
-        video.currentTime = 0;
-      }
+    const silence = () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current);
       const audio = audioRef.current;
       if (audio) {
         audio.pause();
         audio.currentTime = 0;
       }
-      setPlaying(false);
-      setPrinted(false);
-      setLifting(false);
-      setIsDissolving(false);
-      setSettled(false);
-      setShowEnvelope(true);
-      setIsOpen(false);
+      mutedRef.current = false;
+      setMuted(false);
+      setPhase("locked");
       window.scrollTo(0, 0);
     };
-
     const onVisibility = () => {
-      if (document.visibilityState === "hidden") {
-        audioRef.current?.pause();
-        reset();
+      const audio = audioRef.current;
+      if (document.hidden) {
+        audio?.pause();
+        return;
+      }
+      if (audio && !mutedRef.current && phaseRef.current !== "locked" && audio.paused) {
+        void audio.play().catch(() => {});
       }
     };
-
-    const onPageHide = () => {
-      audioRef.current?.pause();
-    };
-
     const onPageShow = (event: PageTransitionEvent) => {
-      if (event.persisted) reset();
+      if (event.persisted) window.location.reload();
     };
-
     document.addEventListener("visibilitychange", onVisibility);
-    window.addEventListener("pagehide", onPageHide);
+    window.addEventListener("pagehide", silence);
     window.addEventListener("pageshow", onPageShow);
     return () => {
       document.removeEventListener("visibilitychange", onVisibility);
-      window.removeEventListener("pagehide", onPageHide);
+      window.removeEventListener("pagehide", silence);
       window.removeEventListener("pageshow", onPageShow);
     };
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = isOpen ? "" : "hidden";
+    document.body.style.overflow = phase === "open" ? "" : "hidden";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [isOpen]);
+  }, [phase]);
 
   useEffect(() => {
-    document.documentElement.lang = language;
+    document.documentElement.lang = language === "my" ? "my" : language === "ja" ? "ja" : "en";
   }, [language]);
 
-  function showCard() {
-    if (printedRef.current || isOpen) return;
-    printedRef.current = true;
-    setPrinted(true);
-  }
-
-  function beginDissolve() {
-    if (dissolvingRef.current || fadingRef.current) return;
-    dissolvingRef.current = true;
-    dissolveAtRef.current = performance.now();
-    showCard();
-    setSettled(true);
-    setIsDissolving(true);
-  }
-
-  function endEnvelope() {
-    if (fadingRef.current) return;
-    fadingRef.current = true;
-    showCard();
-    setSettled(true);
-    const started = dissolveAtRef.current;
-    const wait = started ? Math.max(0, 1400 - (performance.now() - started)) : 0;
-    finishTimerRef.current = window.setTimeout(() => {
-      finishTimerRef.current = 0;
-      setShowEnvelope(false);
-      setIsOpen(true);
-    }, wait);
-  }
-
-  function openCover() {
-    startMusic();
-    if (isOpen || fadingRef.current) return;
-    const video = videoRef.current;
-    if (!video) return;
-    if (tappedRef.current && !video.paused) return;
-    tappedRef.current = true;
-    video.muted = true;
-    if (video.paused && video.currentTime > 0.05) video.currentTime = 0;
-    setPlaying(true);
-    const pending = video.play();
-    if (pending) {
-      void pending.catch(() => {
-        if (!video.paused) return;
-        tappedRef.current = false;
-        setPlaying(false);
-      });
+  const unlock = useCallback(() => {
+    if (phaseRef.current !== "locked") return;
+    const audio = audioRef.current;
+    if (audio) {
+      audio.loop = true;
+      audio.muted = mutedRef.current;
+      audio.volume = MUSIC_TARGET_VOLUME;
+      void audio.play().catch(() => {});
     }
-  }
+    setPhase("revealing");
+    timerRef.current = window.setTimeout(() => setPhase("open"), weddingConfig.opening.failsafeMs);
+  }, []);
 
-  function toggleSound() {
+  const reveal = useCallback(() => {
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    setPhase("open");
+  }, []);
+
+  function toggleMute() {
+    const audio = audioRef.current;
     const next = !mutedRef.current;
     mutedRef.current = next;
     setMuted(next);
-    const audio = audioRef.current ?? music();
+    if (!audio) return;
     audio.muted = next;
-    if (!next) void audio.play().catch(() => {});
+    if (!next && phaseRef.current !== "locked") {
+      audio.volume = MUSIC_TARGET_VOLUME;
+      void audio.play().catch(() => {});
+    }
   }
 
   return (
-    <main className={`relative bg-[#FAF0F3] ${isOpen ? "min-h-[100dvh]" : "h-[100dvh] overflow-hidden"}`}>
-      <Petals />
-      <Invitation
-        language={language}
-        onLanguage={setLanguage}
-        revealed={printed || settled}
-        settled={settled}
-        inEnvelope={showEnvelope}
-        lifting={lifting}
-        muted={muted}
-        onToggleSound={toggleSound}
+    <div className="min-h-[100dvh] w-full bg-[#FBF3F4]">
+      <audio
+        ref={audioRef}
+        src={weddingConfig.assets.music}
+        loop
+        preload="auto"
+        playsInline
+        className="hidden"
       />
-      {showEnvelope ? (
-        <div className="fixed inset-0 z-50 flex w-full flex-col items-center justify-center">
+      <InvitationScroll language={language} phase={phase} onUnlock={unlock} onOpen={reveal} />
+      <div className="pointer-events-none fixed inset-x-0 top-0 z-[80]">
+        <div className="mx-auto flex w-full max-w-[480px] items-center justify-between gap-3 px-4 pt-[max(0.85rem,env(safe-area-inset-top))]">
           <div
-            className="absolute inset-0 bg-[#FAF0F3]"
-            style={{ transition: "opacity 1.4s ease-in-out", opacity: isDissolving ? 0 : 1 }}
-          />
-          <EnvelopeGate
-            playing={playing}
-            printed={printed}
-            lifting={lifting}
-            isDissolving={isDissolving}
-            videoRef={videoRef}
-            onOpen={openCover}
-            onPointerDown={startMusic}
-            onCard={showCard}
-            onDissolve={beginDissolve}
-            onDone={endEnvelope}
-          />
+            className="transition-opacity duration-700"
+            style={{
+              opacity: phase === "open" ? 1 : 0,
+              pointerEvents: phase === "open" ? "auto" : "none",
+            }}
+            aria-hidden={phase !== "open"}
+          >
+            <LanguageSwitch language={language} onChange={setLanguage} />
+          </div>
+          {phase !== "locked" ? (
+            <button
+              type="button"
+              className="mute-button pointer-events-auto ml-auto"
+              onClick={toggleMute}
+              aria-pressed={muted}
+              aria-label={muted ? text.unmute : text.mute}
+            >
+              {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+            </button>
+          ) : null}
         </div>
-      ) : null}
-    </main>
+      </div>
+    </div>
   );
 }

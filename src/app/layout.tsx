@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Great_Vibes, Noto_Sans_Myanmar, Noto_Serif_JP, Padauk } from "next/font/google";
+import {
+  Cormorant_Garamond,
+  Great_Vibes,
+  Noto_Sans_Myanmar,
+  Noto_Serif_JP,
+  Padauk,
+  Playfair_Display,
+} from "next/font/google";
+import { weddingConfig } from "@/config/weddingConfig";
 import "./globals.css";
 
 const garamond = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["500", "600"],
+  style: ["normal", "italic"],
   variable: "--font-garamond-family",
 });
 
@@ -12,6 +21,13 @@ const script = Great_Vibes({
   subsets: ["latin"],
   weight: "400",
   variable: "--font-script-family",
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-playfair-family",
 });
 
 const padauk = Padauk({
@@ -35,18 +51,29 @@ const mincho = Noto_Serif_JP({
 });
 
 export const metadata: Metadata = {
-  title: "KO & CHIT • Blush Pink Sakura Envelope",
-  description:
-    "A blush pink sakura envelope wedding invitation for KO & CHIT, 3 April 2027 in Tokyo. Designed by Yuika-jp-digital invitation.",
+  title: weddingConfig.brand.metadataTitle,
+  description: weddingConfig.brand.metadataDescription,
+  openGraph: {
+    title: weddingConfig.brand.metadataTitle,
+    description: weddingConfig.brand.metadataDescription,
+    type: "website",
+    images: ["/og-opening.jpg"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: weddingConfig.brand.metadataTitle,
+    description: weddingConfig.brand.metadataDescription,
+    images: ["/og-opening.jpg"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="my"
-      className={`${garamond.variable} ${script.variable} ${notoMyanmar.variable} ${padauk.variable} ${mincho.variable} min-h-[100dvh] antialiased`}
+      className={`${garamond.variable} ${script.variable} ${playfair.variable} ${notoMyanmar.variable} ${padauk.variable} ${mincho.variable} min-h-[100dvh] antialiased`}
     >
-      <body className="min-h-[100dvh]">{children}</body>
+      <body className="min-h-[100dvh] bg-[#FBF3F4]">{children}</body>
     </html>
   );
 }
