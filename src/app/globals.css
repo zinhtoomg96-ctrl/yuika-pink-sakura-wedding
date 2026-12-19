@@ -46,10 +46,8 @@ body {
 .opening-name {
   font-family: var(--font-playfair-family), "Playfair Display", Georgia, serif;
   font-style: italic;
-  color: #fff8ee;
-  text-shadow:
-    0 1px 8px rgba(92, 48, 28, 0.45),
-    0 0 14px rgba(255, 214, 160, 0.7);
+  color: #f6e2b3;
+  text-shadow: 0 2px 10px rgba(85, 52, 22, 0.55);
 }
 
 .sakura-field {

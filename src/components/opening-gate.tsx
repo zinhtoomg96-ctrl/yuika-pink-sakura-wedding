@@ -7,18 +7,18 @@ import { weddingConfig } from "@/config/weddingConfig";
 type Phase = "locked" | "revealing" | "open";
 
 const SPARKLES = [
-  { left: "28%", top: "42%", dx: "-18px", delay: "0ms" },
-  { left: "34%", top: "41%", dx: "-8px", delay: "40ms" },
-  { left: "40%", top: "43%", dx: "10px", delay: "80ms" },
+  { left: "28%", top: "33%", dx: "-18px", delay: "0ms" },
+  { left: "33%", top: "32%", dx: "-8px", delay: "40ms" },
+  { left: "38%", top: "34%", dx: "10px", delay: "80ms" },
   { left: "46%", top: "23%", dx: "-12px", delay: "20ms" },
   { left: "50%", top: "24%", dx: "6px", delay: "60ms" },
   { left: "54%", top: "22%", dx: "14px", delay: "90ms" },
-  { left: "60%", top: "42%", dx: "-10px", delay: "30ms" },
-  { left: "66%", top: "41%", dx: "8px", delay: "70ms" },
-  { left: "72%", top: "43%", dx: "16px", delay: "110ms" },
-  { left: "38%", top: "39%", dx: "-14px", delay: "50ms" },
-  { left: "62%", top: "39%", dx: "12px", delay: "95ms" },
-  { left: "50%", top: "40%", dx: "4px", delay: "15ms" },
+  { left: "62%", top: "33%", dx: "-10px", delay: "30ms" },
+  { left: "67%", top: "32%", dx: "8px", delay: "70ms" },
+  { left: "72%", top: "34%", dx: "16px", delay: "110ms" },
+  { left: "36%", top: "31%", dx: "-14px", delay: "50ms" },
+  { left: "64%", top: "31%", dx: "12px", delay: "95ms" },
+  { left: "50%", top: "33%", dx: "4px", delay: "15ms" },
 ] as const;
 
 function silenceVideo(video: HTMLVideoElement | null) {
@@ -187,6 +187,8 @@ export function OpeningGate({
     zIndex: 64,
     fontSize: "clamp(28px, 8.2vw, 40px)",
     whiteSpace: "nowrap",
+    color: "#F6E2B3",
+    textShadow: "0 2px 10px rgba(85, 52, 22, 0.55)",
   });
 
   return (
@@ -242,16 +244,6 @@ export function OpeningGate({
             </span>
             <span className="opening-name pointer-events-none m-0 leading-none" style={nameStyle(weddingConfig.opening.nameRight)}>
               {weddingConfig.brideName}
-            </span>
-            <span
-              className="opening-name pointer-events-none m-0 leading-none"
-              style={{
-                ...nameStyle("50%"),
-                top: "23.2%",
-                fontSize: "clamp(22px, 6.4vw, 30px)",
-              }}
-            >
-              The Wedding of
             </span>
           </>
         ) : null}

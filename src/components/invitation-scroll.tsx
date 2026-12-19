@@ -288,13 +288,17 @@ export function InvitationScroll({
               <motion.div variants={venueLine(reduce, 1)} className="text-center">
                 <p className={`text-[0.95rem] leading-loose ${script}`}>{text.dateLine}</p>
               </motion.div>
-              <ol className="mx-auto mt-6 w-full max-w-sm space-y-3">
+              <ol className="relative mx-auto mt-6 w-full max-w-sm border-l-2 border-[#C89F5D]/60 py-1 pl-6">
                 {text.beats.map((beat, beatIndex) => (
                   <motion.li
                     key={`${beat.time}-${beat.title}`}
                     variants={venueLine(reduce, 2 + beatIndex)}
-                    className={`text-[0.98rem] leading-loose text-[#5A3140] ${script}`}
+                    className={`relative py-2 text-[0.98rem] leading-loose text-[#5A3140] ${script}`}
                   >
+                    <span
+                      className="absolute top-[0.72rem] -left-[1.72rem] h-2.5 w-2.5 rounded-full border border-[#C89F5D] bg-[#F6E2B3] shadow-[0_0_0_3px_#FBF3F4]"
+                      aria-hidden
+                    />
                     • {beat.time} {beat.title}
                   </motion.li>
                 ))}
@@ -400,8 +404,17 @@ export function InvitationScroll({
           </motion.div>
         </section>
 
-        <section id="rsvp" className="relative mx-auto w-full overflow-x-hidden bg-[#FBF3F4] px-4 py-10">
-          <div className="relative mx-auto w-full overflow-hidden rounded-[1.6rem] border border-[#C4A36A]/40 bg-[#FBF3F4] px-5 py-8 shadow-[0_16px_40px_rgba(140,90,74,0.08)]">
+        <section
+          id="rsvp"
+          className="relative mx-auto w-full overflow-x-hidden bg-[#FBF3F4] px-3 py-8"
+          style={{
+            backgroundImage: "url(/invitation.jpeg)",
+            backgroundRepeat: "repeat-y",
+            backgroundSize: "100% auto",
+            backgroundPosition: "top center",
+          }}
+        >
+          <div className="relative mx-auto w-full overflow-hidden rounded-[1.6rem] border border-[#C4A36A]/40 bg-[#FFF9F6]/82 px-5 py-10 shadow-[0_16px_40px_rgba(140,90,74,0.08)] backdrop-blur-[1px]">
             <CornerFlourishes />
             <motion.div
               className="relative z-10 mx-auto flex w-full flex-col"
