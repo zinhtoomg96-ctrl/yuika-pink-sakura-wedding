@@ -99,17 +99,6 @@ function SectionFeathers() {
   );
 }
 
-function CornerFlourishes() {
-  return (
-    <>
-      <span className="rsvp-flourish top-3 left-3 border-t border-l" aria-hidden />
-      <span className="rsvp-flourish top-3 right-3 border-t border-r" aria-hidden />
-      <span className="rsvp-flourish bottom-3 left-3 border-b border-l" aria-hidden />
-      <span className="rsvp-flourish right-3 bottom-3 border-r border-b" aria-hidden />
-    </>
-  );
-}
-
 export function InvitationScroll({
   language,
   phase,
@@ -419,8 +408,7 @@ export function InvitationScroll({
             backgroundPosition: "top center",
           }}
         >
-          <div className="relative mx-auto w-full overflow-hidden rounded-[1.6rem] border border-[#C4A36A]/40 bg-[#FFF9F6]/82 px-5 py-10 shadow-[0_16px_40px_rgba(140,90,74,0.08)] backdrop-blur-[1px]">
-            <CornerFlourishes />
+          <div className="relative mx-auto w-full px-6 py-10">
             <motion.div
               className="relative z-10 mx-auto flex w-full flex-col"
               initial={reduce ? false : "hidden"}

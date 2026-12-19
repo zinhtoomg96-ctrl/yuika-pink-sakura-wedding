@@ -118,7 +118,7 @@ export const weddingConfig = {
   },
 
   countdown: {
-    top: "58.0%",
+    top: "61.0%",
     days: "19.8%",
     hours: "39.9%",
     minutes: "60.1%",
