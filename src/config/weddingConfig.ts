@@ -103,7 +103,7 @@ export const weddingConfig = {
     crossfadeMs: 800,
     nameDissolveMs: 700,
     musicVolume: 0.65,
-    nameTop: "33.5%",
+    nameTop: "30.8%",
     nameLeft: "33%",
     nameRight: "67%",
     tapLabel: "Tap to Open",
@@ -118,11 +118,11 @@ export const weddingConfig = {
   },
 
   countdown: {
-    top: "56.8%",
-    days: "19.5%",
-    hours: "39.8%",
-    minutes: "60.2%",
-    seconds: "80.5%",
+    top: "58.0%",
+    days: "19.8%",
+    hours: "39.9%",
+    minutes: "60.1%",
+    seconds: "80.2%",
   },
 } as const;
 

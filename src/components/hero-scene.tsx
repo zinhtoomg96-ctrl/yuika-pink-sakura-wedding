@@ -23,7 +23,8 @@ export function HeroScene({ language }: { language: Language }) {
           whiteSpace: "nowrap",
           fontFamily: "var(--font-script-family), 'Great Vibes', 'Playfair Display', Georgia, serif",
           fontSize: "clamp(46px, 12vw, 60px)",
-          color: "#8B693C",
+          color: "#9A7B4F",
+          textShadow: "0 1px 1px rgba(255,255,255,0.6)",
         }}
       >
         {weddingConfig.groomInitial} & {weddingConfig.brideInitial}

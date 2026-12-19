@@ -7,18 +7,18 @@ import { weddingConfig } from "@/config/weddingConfig";
 type Phase = "locked" | "revealing" | "open";
 
 const SPARKLES = [
-  { left: "28%", top: "33%", dx: "-18px", delay: "0ms" },
-  { left: "33%", top: "32%", dx: "-8px", delay: "40ms" },
-  { left: "38%", top: "34%", dx: "10px", delay: "80ms" },
+  { left: "28%", top: "30%", dx: "-18px", delay: "0ms" },
+  { left: "33%", top: "29%", dx: "-8px", delay: "40ms" },
+  { left: "38%", top: "31%", dx: "10px", delay: "80ms" },
   { left: "46%", top: "23%", dx: "-12px", delay: "20ms" },
   { left: "50%", top: "24%", dx: "6px", delay: "60ms" },
   { left: "54%", top: "22%", dx: "14px", delay: "90ms" },
-  { left: "62%", top: "33%", dx: "-10px", delay: "30ms" },
-  { left: "67%", top: "32%", dx: "8px", delay: "70ms" },
-  { left: "72%", top: "34%", dx: "16px", delay: "110ms" },
-  { left: "36%", top: "31%", dx: "-14px", delay: "50ms" },
-  { left: "64%", top: "31%", dx: "12px", delay: "95ms" },
-  { left: "50%", top: "33%", dx: "4px", delay: "15ms" },
+  { left: "62%", top: "30%", dx: "-10px", delay: "30ms" },
+  { left: "67%", top: "29%", dx: "8px", delay: "70ms" },
+  { left: "72%", top: "31%", dx: "16px", delay: "110ms" },
+  { left: "36%", top: "28%", dx: "-14px", delay: "50ms" },
+  { left: "64%", top: "28%", dx: "12px", delay: "95ms" },
+  { left: "50%", top: "30%", dx: "4px", delay: "15ms" },
 ] as const;
 
 function silenceVideo(video: HTMLVideoElement | null) {

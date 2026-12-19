@@ -288,18 +288,23 @@ export function InvitationScroll({
               <motion.div variants={venueLine(reduce, 1)} className="text-center">
                 <p className={`text-[0.95rem] leading-loose ${script}`}>{text.dateLine}</p>
               </motion.div>
-              <ol className="relative mx-auto mt-6 w-full max-w-sm border-l-2 border-[#C89F5D]/60 py-1 pl-6">
+              <ol className="relative mx-auto mt-6 w-full max-w-sm">
                 {text.beats.map((beat, beatIndex) => (
                   <motion.li
                     key={`${beat.time}-${beat.title}`}
                     variants={venueLine(reduce, 2 + beatIndex)}
-                    className={`relative py-2 text-[0.98rem] leading-loose text-[#5A3140] ${script}`}
+                    className={`relative flex items-start gap-3 ${beatIndex === 0 ? "pb-6" : ""}`}
                   >
-                    <span
-                      className="absolute top-[0.72rem] -left-[1.72rem] h-2.5 w-2.5 rounded-full border border-[#C89F5D] bg-[#F6E2B3] shadow-[0_0_0_3px_#FBF3F4]"
-                      aria-hidden
-                    />
-                    • {beat.time} {beat.title}
+                    {beatIndex < text.beats.length - 1 ? (
+                      <span
+                        aria-hidden
+                        className="absolute top-[0.7rem] bottom-[-0.7rem] left-[4.25px] w-[1.5px] bg-[#B8894A]/60"
+                      />
+                    ) : null}
+                    <span className="relative z-10 mt-[0.45rem] h-2.5 w-2.5 shrink-0 rounded-full bg-[#B8894A] ring-4 ring-[#B8894A]/20" />
+                    <span className={`text-[0.98rem] leading-loose text-[#5A3140] ${script}`}>
+                      {beat.time} {beat.title}
+                    </span>
                   </motion.li>
                 ))}
               </ol>
